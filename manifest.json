@@ -1,0 +1,18 @@
+﻿{
+  "name": "Sistema Igreja 2.4 - Eloa's Solutions",
+  "short_name": "Igreja 2.4",
+  "description": "Gestão Completa de Secretaria, Tesouraria, Patrimônio e Carnês - 100% Offline",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%230f172a'/><path d='M256 90L110 200v220h100V300h92v120h100V200L256 90zm0-50v40m-25-20h50' stroke='%2338bdf8' stroke-width='28' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

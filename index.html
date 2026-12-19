@@ -1,0 +1,258 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Sistema Igreja 2.4 - Mobile</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>SISTEMA IGREJA 2.4</h1>
+    <p>Gestão Completa • 100% Offline</p>
+  </div>
+  <button class="btn-top" onclick="atualizarTudo()">🔄 Atualizar</button>
+</header>
+
+<main>
+  <div id="banner-instalar" style="display:none; background:linear-gradient(135deg,#1e3a8a,#0f172a); border:1px solid #38bdf8; border-radius:12px; padding:14px; margin-bottom:16px; text-align:center;">
+    <h4 style="color:#38bdf8; font-size:15px; margin-bottom:4px;">📲 Instale o App no seu Celular</h4>
+    <p id="texto-instalar" style="color:#e2e8f0; font-size:12px; margin-bottom:10px;">Crie o atalho na tela inicial para abrir em tela cheia e 100% offline.</p>
+    <button id="btn-instalar-pwa" class="btn-acao" style="margin-top:0; background:#22c55e; color:#052e16;" onclick="instalarAppCelular()">⬇️ Criar Atalho na Tela Inicial</button>
+  </div>
+  <section id="tela-home" class="tela ativa">
+    <div class="grid-menu">
+      <div class="card-menu b-blue" onclick="abrirTela('tela-igrejas')">
+        <div>
+          <div class="card-icon">⛪</div>
+          <div class="card-title">1. CADASTRO DE IGREJAS</div>
+          <div class="card-desc">Matriz, Congregações, Pastores e Chave Pix</div>
+        </div>
+        <div class="card-badge c-blue" id="badge-igrejas">• 0 igreja(s) cadastrada(s)</div>
+      </div>
+
+      <div class="card-menu b-green" onclick="abrirTela('tela-membros')">
+        <div>
+          <div class="card-icon">👥</div>
+          <div class="card-title">2. MEMBROS E OBREIROS</div>
+          <div class="card-desc">Ficha Completa, Cargos, Batismo e Telefone</div>
+        </div>
+        <div class="card-badge c-green" id="badge-membros">• 0 membro(s) ativo(s)</div>
+      </div>
+
+      <div class="card-menu b-purple" onclick="abrirTela('tela-cargos')">
+        <div>
+          <div class="card-icon">🎖️</div>
+          <div class="card-title">3. CARGOS ECLESIÁSTICOS</div>
+          <div class="card-desc">Cadastro Rápido de Funções (Pastor, Diácono...)</div>
+        </div>
+        <div class="card-badge c-purple" id="badge-cargos">• 6 função(ões) ativa(s)</div>
+      </div>
+
+      <div class="card-menu b-teal" onclick="abrirTela('tela-caixa')">
+        <div>
+          <div class="card-icon">💰</div>
+          <div class="card-title">4. FLUXO DE CAIXA</div>
+          <div class="card-desc">Entradas/Saídas, Dízimos e Saldo Atual</div>
+        </div>
+        <div class="card-badge c-teal" id="badge-caixa">• Saldo: R$ 0,00</div>
+      </div>
+
+      <div class="card-menu b-amber" onclick="abrirTela('tela-carnes')">
+        <div>
+          <div class="card-icon">🧾</div>
+          <div class="card-title">5. CARNÊS COM PIX</div>
+          <div class="card-desc">1 a 12 Parcelas, Baixa e Envio no WhatsApp</div>
+        </div>
+        <div class="card-badge c-amber" id="badge-carnes">• 0 parcela(s) em aberto</div>
+      </div>
+
+      <div class="card-menu b-emerald" onclick="abrirTela('tela-patrimonio')">
+        <div>
+          <div class="card-icon">📦</div>
+          <div class="card-title">6. BENS PATRIMONIAIS</div>
+          <div class="card-desc">Inventário de Som, Cadeiras e Responsável</div>
+        </div>
+        <div class="card-badge c-emerald" id="badge-patrimonio">• 0 item(ns) inventariado(s)</div>
+      </div>
+
+      <div class="card-menu b-indigo" onclick="abrirTela('tela-cartas')">
+        <div>
+          <div class="card-icon">📜</div>
+          <div class="card-title">7. CARTAS OFICIAIS</div>
+          <div class="card-desc">Recomendação, Mudança e Apresentação</div>
+        </div>
+        <div class="card-badge c-indigo">• 03 modelos oficiais prontos</div>
+      </div>
+
+      <div class="card-menu b-red" onclick="abrirTela('tela-backup')">
+        <div>
+          <div class="card-icon">🛡️</div>
+          <div class="card-title">8. BACKUP & SEGURANÇA</div>
+          <div class="card-desc">Salvar Cópia dos Dados ou Restaurar Arquivo</div>
+        </div>
+        <div class="card-badge c-red">• Banco Offline Blindado</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tela-igrejas" class="tela">
+    <div class="barra-voltar">
+      <button class="btn-voltar" onclick="voltarHome()">⬅ Voltar</button>
+      <h3>1. Cadastro de Igrejas</h3>
+    </div>
+    <div class="box-form">
+      <label>Nome da Igreja / Congregação</label>
+      <input id="igr-nome" placeholder="Ex: Igreja Sede Central" />
+      <label>Pastor Presidente / Dirigente</label>
+      <input id="igr-pastor" placeholder="Ex: Pr. João Silva" />
+      <label>Chave PIX da Igreja</label>
+      <input id="igr-pix" placeholder="CNPJ, E-mail, Telefone ou Chave Aleatória" />
+      <label>Cidade / Endereço</label>
+      <input id="igr-end" placeholder="Ex: Camboriú - SC" />
+      <button class="btn-acao" onclick="salvarIgreja()">Salvar Igreja</button>
+    </div>
+    <div id="lista-igrejas"></div>
+  </section>
+
+  <section id="tela-membros" class="tela">
+    <div class="barra-voltar">
+      <button class="btn-voltar" onclick="voltarHome()">⬅ Voltar</button>
+      <h3>2. Membros e Obreiros</h3>
+    </div>
+    <div class="box-form">
+      <label>Nome Completo</label>
+      <input id="mem-nome" placeholder="Nome do membro" />
+      <label>Cargo Eclesiástico</label>
+      <select id="mem-cargo"></select>
+      <label>WhatsApp / Telefone</label>
+      <input id="mem-tel" type="tel" placeholder="(47) 99999-9999" />
+      <label>Data de Batismo / Nascimento</label>
+      <input id="mem-batismo" placeholder="Ex: Batizado em 12/05/2022" />
+      <button class="btn-acao" onclick="salvarMembro()">Cadastrar Membro</button>
+    </div>
+    <div id="lista-membros"></div>
+  </section>
+
+  <section id="tela-cargos" class="tela">
+    <div class="barra-voltar">
+      <button class="btn-voltar" onclick="voltarHome()">⬅ Voltar</button>
+      <h3>3. Cargos Eclesiásticos</h3>
+    </div>
+    <div class="box-form">
+      <label>Nome do Cargo / Função</label>
+      <input id="car-nome" placeholder="Ex: Missionário, Cooperador, Líder de Jovens" />
+      <button class="btn-acao" onclick="salvarCargo()">Adicionar Cargo</button>
+    </div>
+    <div id="lista-cargos"></div>
+  </section>
+
+  <section id="tela-caixa" class="tela">
+    <div class="barra-voltar">
+      <button class="btn-voltar" onclick="voltarHome()">⬅ Voltar</button>
+      <h3>4. Fluxo de Caixa</h3>
+    </div>
+    <div class="box-form">
+      <h4 id="resumo-caixa-topo" style="color:#14b8a6; margin-bottom:8px;">Saldo Atual: R$ 0,00</h4>
+      <label>Tipo de Movimentação</label>
+      <select id="cai-tipo">
+        <option value="ENTRADA">➕ Entrada (Dízimo / Oferta / Doação)</option>
+        <option value="SAIDA">➖ Saída (Conta / Manutenção / Ajuda)</option>
+      </select>
+      <label>Descrição</label>
+      <input id="cai-desc" placeholder="Ex: Dízimo Culto Domingo / Conta de Luz" />
+      <label>Valor (R$)</label>
+      <input id="cai-valor" type="number" step="0.01" placeholder="0.00" />
+      <button class="btn-acao" onclick="salvarCaixa()">Registrar no Caixa</button>
+      <button class="btn-acao btn-wpp" onclick="enviarResumoCaixaWpp()">📲 Enviar Fechamento no WhatsApp</button>
+    </div>
+    <div id="lista-caixa"></div>
+  </section>
+
+  <section id="tela-carnes" class="tela">
+    <div class="barra-voltar">
+      <button class="btn-voltar" onclick="voltarHome()">⬅ Voltar</button>
+      <h3>5. Carnês com PIX</h3>
+    </div>
+    <div class="box-form">
+      <label>Nome do Contribuinte / Dizimista</label>
+      <input id="crn-nome" placeholder="Nome completo" />
+      <label>Campanha / Finalidade</label>
+      <input id="crn-campanha" placeholder="Ex: Carnê de Missões / Construção" />
+      <label>Valor de Cada Parcela (R$)</label>
+      <input id="crn-valor" type="number" step="0.01" placeholder="50.00" />
+      <label>Quantidade de Parcelas (1 a 12)</label>
+      <input id="crn-parcelas" type="number" min="1" max="12" value="12" />
+      <button class="btn-acao" onclick="gerarCarne()">Gerar Carnê</button>
+    </div>
+    <div id="lista-carnes"></div>
+  </section>
+
+  <section id="tela-patrimonio" class="tela">
+    <div class="barra-voltar">
+      <button class="btn-voltar" onclick="voltarHome()">⬅ Voltar</button>
+      <h3>6. Bens Patrimoniais</h3>
+    </div>
+    <div class="box-form">
+      <label>Descrição do Bem / Equipamento</label>
+      <input id="pat-item" placeholder="Ex: Mesa de Som 16 Canais / Cadeiras Plásticas" />
+      <label>Quantidade</label>
+      <input id="pat-qtd" type="number" value="1" />
+      <label>Estado de Conservação / Responsável</label>
+      <input id="pat-resp" placeholder="Ex: Novo - Diácono Carlos" />
+      <button class="btn-acao" onclick="salvarPatrimonio()">Adicionar ao Inventário</button>
+    </div>
+    <div id="lista-patrimonio"></div>
+  </section>
+
+  <section id="tela-cartas" class="tela">
+    <div class="barra-voltar">
+      <button class="btn-voltar" onclick="voltarHome()">⬅ Voltar</button>
+      <h3>7. Cartas Oficiais</h3>
+    </div>
+    <div class="box-form">
+      <label>Modelo de Carta</label>
+      <select id="crt-modelo" onchange="montarTextoCarta()">
+        <option value="RECOMENDACAO">Carta de Recomendação</option>
+        <option value="MUDANCA">Carta de Mudança / Transferência</option>
+        <option value="APRESENTACAO">Certificado / Carta de Apresentação de Criança</option>
+      </select>
+      <label>Nome do Membro / Criança</label>
+      <input id="crt-nome" oninput="montarTextoCarta()" placeholder="Nome completo" />
+      <label>Cargo / Filiação ou Igreja Destino</label>
+      <input id="crt-extra" oninput="montarTextoCarta()" placeholder="Ex: Diácono / Pais: José e Maria" />
+      <label>Texto Oficial Gerado (pode editar)</label>
+      <textarea id="crt-texto" rows="7"></textarea>
+      <button class="btn-acao btn-wpp" onclick="enviarCartaWpp()">📲 Enviar Carta Oficial no WhatsApp</button>
+    </div>
+  </section>
+
+  <section id="tela-backup" class="tela">
+    <div class="barra-voltar">
+      <button class="btn-voltar" onclick="voltarHome()">⬅ Voltar</button>
+      <h3>8. Backup & Segurança Offline</h3>
+    </div>
+    <div class="box-form">
+      <p style="font-size:13px; color:#cbd5e1; line-height:1.5;">
+        Todos os dados ficam salvos na memória interna deste celular sem depender de internet.
+        Exporte regularmente um arquivo de backup para guardar no seu WhatsApp ou Google Drive.
+      </p>
+      <button class="btn-acao" onclick="exportarBackup()">⬇️ Baixar Arquivo de Backup (.json)</button>
+      <label style="margin-top:18px;">Restaurar de um Arquivo de Backup:</label>
+      <input type="file" id="arq-backup" accept=".json" onchange="importarBackup(event)" />
+    </div>
+  </section>
+</main>
+
+<footer>
+  Igreja_2.4 Mobile | Banco Offline Blindado | Eloa's Solutions
+</footer>
+
+<script src="./js/app.js"></script>
+</body>
+</html>
+
